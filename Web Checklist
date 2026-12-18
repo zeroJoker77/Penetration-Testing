@@ -1,0 +1,139 @@
+# Web Application Testing Checklist (OWASP Testing Guide v4)
+
+A structured checklist for web application penetration tests, based on the **OWASP Testing Guide v4 (OTG)** categories and test case IDs. Each engagement gets a copy of this checklist; items are tracked as Not Started / Pass / Issue / N/A as testing progresses.
+
+## Information Gathering
+| ID | Test | What to check |
+|---|---|---|
+| OTG-INFO-001 | Search Engine Discovery | Search engines / Google dorking for exposed configs, credentials, error content |
+| OTG-INFO-002 | Fingerprint Web Server | Identify server type/version via header ordering and malformed requests |
+| OTG-INFO-003 | Webserver Metafiles | Review `robots.txt` and `<meta>` tags for leaked paths |
+| OTG-INFO-004 | Enumerate Applications | Virtual hosts, subdomains, non-standard ports, DNS zone transfers |
+| OTG-INFO-005 | Webpage Comments & Metadata | Source comments and metadata for sensitive info |
+| OTG-INFO-006 | Identify Entry Points | Hidden fields, parameters, HTTP methods |
+| OTG-INFO-007 | Map Execution Paths | Crawl and map application workflows |
+| OTG-INFO-008 | Fingerprint Framework | Identify CMS/framework from headers, cookies, source, files |
+| OTG-INFO-009 | Fingerprint Web Application | Identify app + version for known-vuln mapping |
+| OTG-INFO-010 | Map Architecture | WAF, reverse proxy, app server, backend DB |
+
+## Configuration & Deployment Management
+| ID | Test | What to check |
+|---|---|---|
+| OTG-CONFIG-001 | Network/Infra Configuration | Backend DB, WebDAV, FTP exposure and misconfig |
+| OTG-CONFIG-002 | Application Platform Configuration | Default installs, error handling, least privilege, logging |
+| OTG-CONFIG-003 | File Extensions Handling | Sensitive extensions (`.sql`, `.bak`, `.zip`, etc.) |
+| OTG-CONFIG-004 | Backup & Unreferenced Files | Old/backup files, JS comments, cached files |
+| OTG-CONFIG-005 | Admin Interfaces | Directory/file enumeration for admin panels |
+| OTG-CONFIG-006 | HTTP Methods | Allowed methods, verb tampering, XST |
+| OTG-CONFIG-007 | HSTS | `Strict-Transport-Security` header present |
+| OTG-CONFIG-008 | RIA Cross-Domain Policy | `crossdomain.xml` / `clientaccesspolicy.xml` permissions |
+
+## Identity Management
+| ID | Test | What to check |
+|---|---|---|
+| OTG-IDENT-001 | Role Definitions | Permission matrix validation |
+| OTG-IDENT-002 | User Registration Process | Identity requirements vs. business/security needs |
+| OTG-IDENT-003 | Account Provisioning | Who can provision which account types |
+| OTG-IDENT-004 | Account Enumeration | Login/forgot-password response differences |
+| OTG-IDENT-005 | Weak Username Policy | Predictable/guessable usernames |
+| OTG-IDENT-006 | Guest/Training Accounts | Permission consistency with policy |
+| OTG-IDENT-007 | Account Suspension/Resumption | Lifecycle process validation |
+
+## Authentication
+| ID | Test | What to check |
+|---|---|---|
+| OTG-AUTHN-001 | Credentials over Encrypted Channel | HTTP vs HTTPS for credential submission |
+| OTG-AUTHN-002 | Default Credentials | Known default creds on common apps |
+| OTG-AUTHN-003 | Weak Lockout Mechanism | Brute-force resistance, unlock process |
+| OTG-AUTHN-004 | Bypassing Authentication Schema | Forced browsing, parameter tampering, session prediction |
+| OTG-AUTHN-005 | Remember-Password Functionality | Credential storage in cookies, autocomplete |
+| OTG-AUTHN-006 | Browser Cache Weakness | Cached credentials/pages after logout |
+| OTG-AUTHN-007 | Weak Password Policy | Length/complexity/reuse/aging requirements |
+| OTG-AUTHN-008 | Weak Security Question/Answer | Guessable or brute-forcible answers |
+| OTG-AUTHN-009 | Weak Password Change/Reset | Old password exposure, token randomness, CSRF |
+| OTG-AUTHN-010 | Weaker Auth in Alternative Channels | Mobile app, call center, SSO consistency |
+
+## Authorization
+| ID | Test | What to check |
+|---|---|---|
+| OTG-AUTHZ-001 | Directory Traversal / File Inclusion | `../` traversal, LFI/RFI |
+| OTG-AUTHZ-002 | Bypassing Authorization Schema | Unauthenticated access, ACL bypass |
+| OTG-AUTHZ-003 | Privilege Escalation | Hidden parameter manipulation (e.g. role/group IDs) |
+| OTG-AUTHZ-004 | Insecure Direct Object References | Parameter-based access to other users' resources |
+
+## Session Management
+| ID | Test | What to check |
+|---|---|---|
+| OTG-SESS-001 | Bypassing Session Management | Session ID prediction, unencrypted transport |
+| OTG-SESS-002 | Cookie Attributes | `HttpOnly`, `Secure`, expiration, sensitive data |
+| OTG-SESS-003 | Session Fixation | Session ID renewal after authentication |
+| OTG-SESS-004 | Exposed Session Variables | Session token in GET requests, encryption |
+| OTG-SESS-005 | CSRF | Token presence and validation |
+| OTG-SESS-006 | Logout Functionality | Session invalidation server-side and SSO |
+| OTG-SESS-007 | Session Timeout | Expiry enforcement after inactivity |
+| OTG-SESS-008 | Session Puzzling | Session variable reused across contexts |
+
+## Input Validation
+| ID | Test | What to check |
+|---|---|---|
+| OTG-INPVAL-001/002 | Reflected / Stored XSS | Input sanitization, output encoding |
+| OTG-INPVAL-003 | HTTP Verb Tampering | Method-based auth bypass |
+| OTG-INPVAL-004 | HTTP Parameter Pollution | Duplicate parameter handling |
+| OTG-INPVAL-005 | SQL Injection | Union/Boolean/Error/Time-based, DB-specific vectors |
+| OTG-INPVAL-006 | LDAP Injection | LDAP filter metacharacters |
+| OTG-INPVAL-007 | ORM Injection | ORM query manipulation |
+| OTG-INPVAL-008 | XML Injection | XML metacharacters, XXE |
+| OTG-INPVAL-009 | SSI Injection | Server-side include metacharacters |
+| OTG-INPVAL-010 | XPath Injection | XPath query manipulation |
+| OTG-INPVAL-011 | IMAP/SMTP Injection | Mail header/command injection |
+| OTG-INPVAL-012 | Code Injection / LFI / RFI | OS command execution via input |
+| OTG-INPVAL-013 | Command Injection | OS command execution |
+| OTG-INPVAL-014 | Buffer Overflow | Heap/stack overflow, format string |
+| OTG-INPVAL-015 | Incubated Vulnerabilities | Multi-step chained vulnerabilities |
+| OTG-INPVAL-016 | HTTP Splitting/Smuggling | CRLF injection in headers |
+
+## Error Handling
+| ID | Test | What to check |
+|---|---|---|
+| OTG-ERR-001 | Error Code Analysis | Information disclosure in error messages |
+| OTG-ERR-002 | Stack Trace Analysis | Exposed internals via invalid input |
+
+## Cryptography
+| ID | Test | What to check |
+|---|---|---|
+| OTG-CRYPST-001 | Weak TLS/SSL Ciphers | Weak protocols/ciphers (RC4, BEAST, POODLE, etc.) |
+| OTG-CRYPST-002 | Padding Oracle | Decryption error behavior differences |
+| OTG-CRYPST-003 | Sensitive Data over Unencrypted Channels | Credentials, tokens, PII in plaintext |
+
+## Business Logic
+| ID | Test | What to check |
+|---|---|---|
+| OTG-BUSLOGIC-001 | Business Logic Data Validation | Logically invalid data acceptance |
+| OTG-BUSLOGIC-002 | Ability to Forge Requests | Hidden/guessable workflow fields |
+| OTG-BUSLOGIC-003 | Integrity Checks | Unauthorized data modification |
+| OTG-BUSLOGIC-004 | Process Timing | Timing-based workflow bypass |
+| OTG-BUSLOGIC-005 | Function Usage Limits | Repeated execution of single-use functions |
+| OTG-BUSLOGIC-006 | Circumvention of Workflows | Skipping or reordering process steps |
+| OTG-BUSLOGIC-007 | Defenses Against Misuse | Self-defense mechanisms (blocking, lockout) |
+| OTG-BUSLOGIC-008 | Upload of Unexpected File Types | Rejection of unsupported file types |
+| OTG-BUSLOGIC-009 | Upload of Malicious Files | Malicious file rejection |
+
+## Client-Side Testing
+| ID | Test | What to check |
+|---|---|---|
+| OTG-CLIENT-001 | DOM-based XSS | Client-side JS object sourced input |
+| OTG-CLIENT-002 | JavaScript Execution | `javascript:` URI injection |
+| OTG-CLIENT-003 | HTML Injection | Unsanitized HTML in input |
+| OTG-CLIENT-004 | Client-Side URL Redirect | Open redirect via untrusted input |
+| OTG-CLIENT-005 | CSS Injection | CSS-context code injection |
+| OTG-CLIENT-006 | Client-Side Resource Manipulation | Externally injectable resource references |
+| OTG-CLIENT-007 | CORS | `Origin` header handling |
+| OTG-CLIENT-008 | Cross-Site Flashing | Flash/ActionScript vulnerabilities |
+| OTG-CLIENT-009 | Clickjacking | Iframe-ability, `X-Frame-Options`/CSP |
+| OTG-CLIENT-010 | WebSockets | Origin, auth, input sanitization over `ws(s)://` |
+| OTG-CLIENT-011 | Web Messaging | `postMessage` origin restrictions |
+| OTG-CLIENT-012 | Local Storage | Sensitive data in browser storage, XSS via storage |
+
+---
+
+*Based on OWASP Testing Guide v4 (OTG), licensed under Creative Commons. Use with Burp Suite / OWASP ZAP and the tools referenced per category.*
