@@ -1,6 +1,7 @@
 ## OWASP Web Testing Checklist
 
 A structured, OWASP-aligned checklist used to drive consistent, repeatable web application penetration tests — from reconnaissance through reporting.
+Originally built in 2019 during penetration testing engagements; refactored and open-sourced in 2026.
 
 ## Overview
 
