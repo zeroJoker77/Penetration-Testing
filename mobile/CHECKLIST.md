@@ -1,87 +1,84 @@
-# Mobile Application Testing Checklist (OWASP MASVS / MSTG)
+# Mobile Application Testing Checklist
 
-A structured checklist for Android/iOS application security assessments, aligned with the **OWASP Mobile Application Security Testing Guide (MSTG)**. Each engagement gets a copy; items are tracked as Pass / Fail / N/A.
+For Android and iOS, based on **OWASP MASVS v2.1** (all 24 controls). For detailed test procedures see the [OWASP MASTG](https://mas.owasp.org/MASTG/).
 
-## Authentication & Session Management
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-AUTH-01/ARCH-02 | Auth Mechanism | Continuous server-side session/auth state validation |
-| MSTG-AUTH-05/06 | Password Policy | Minimum length, complexity requirements |
-| MSTG-AUTH-06 | Brute Force Protection | CAPTCHA, lockout, attempt throttling |
-| MSTG-AUTH-02 | Session Management | Secure session handling across requests |
-| MSTG-AUTH-07 | Session Expiry | Session timeout enforcement |
-| MSTG-AUTH-04 | Logout Mechanism | Server + client session invalidation on logout |
-| MSTG-AUTH-09/10 | Second Factor | 2FA implementation (OTP, hardware/software token, push) |
-| MSTG-AUTH-03 | Token-Based Auth | Token structure and validation |
-| MSTG-AUTH-01/03 | OAuth | Secure OAuth flow implementation |
+[← Back to index](../README.md) · [Report template](../templates/REPORT.md)
+
+**Status:** `Pass` · `Issue` · `N/A` · blank = not tested. Record evidence or a finding ID in **Notes**.
+
+## Before testing
+
+- Record platform, app version, build hash and test device OS.
+- Test Android and iOS separately: keep one copy of this checklist per platform.
+- Test the backend API with the [API checklist](../api/CHECKLIST.md).
+- RESILIENCE controls are defense in depth; agree whether they are in scope.
+
+## Storage
+
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-STORAGE-1](https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1/) | The app securely stores sensitive data. | Android Keystore / iOS Keychain used; no plaintext secrets in preferences, databases, files | | |
+| [MASVS-STORAGE-2](https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2/) | The app prevents leakage of sensitive data. | Logs, backups, keyboard cache, screenshots and app switcher, clipboard, notifications, third-party SDKs | | |
 
 ## Cryptography
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-CRYPTO-04 | Unsafe Algorithms | No DES/3DES/RC2/RC4/Blowfish/MD4/MD5/SHA1 |
-| MSTG-CRYPTO-01/02/03 | Crypto Implementation | Key length, key storage, IV, block mode, RNG quality |
 
-## Code Quality
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-ARCH-02/PLATFORM-02 | Injection Flaws | SQL/XML injection via unvalidated input |
-| MSTG-PLATFORM-02 | XSS (WebView) | Script injection via WebView components |
-| MSTG-CODE-08 | Memory Handling | Buffer overflow, use-after-free, format string issues |
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-CRYPTO-1](https://mas.owasp.org/MASVS/controls/MASVS-CRYPTO-1/) | The app employs current strong cryptography and uses it according to industry best practices. | No DES/3DES/RC4/MD5/SHA-1 for security use; no ECB; random IVs/nonces; secure RNG | | |
+| [MASVS-CRYPTO-2](https://mas.owasp.org/MASVS/controls/MASVS-CRYPTO-2/) | The app performs key management according to industry best practices. | Keys generated and held in hardware-backed stores where possible; no hardcoded keys | | |
 
-## Data Storage
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-STORAGE-1/2 | Local Data Storage | Encryption of sensitive data at rest |
-| MSTG-PLATFORM-2 | Shared Storage Validation | Input validation on re-read shared data |
-| MSTG-STORAGE-3 | Logging | No sensitive data in application logs |
-| MSTG-STORAGE-4 | Third-Party Sharing | Minimal data shared with embedded SDKs |
-| MSTG-STORAGE-5 | Keyboard Cache | Disabled for sensitive input fields |
-| MSTG-STORAGE-6 | IPC Data Exposure | Content provider access control |
-| MSTG-STORAGE-7 | UI Data Exposure | Masked sensitive fields (passwords, etc.) |
-| MSTG-STORAGE-8 | Backup Exposure | `allowBackup` disabled for sensitive apps |
-| MSTG-STORAGE-9 | Screenshot Exposure | `FLAG_SECURE` set to prevent background screenshots |
-| MSTG-STORAGE-10 | Memory Exposure | Sensitive data cleared from RAM promptly |
-| MSTG-STORAGE-11 | Device Security Policy | Lock screen, OS version, USB debugging, root checks |
+## Authentication and Authorization
 
-## Cryptographic APIs
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-CRYPTO-01 | Symmetric Crypto | Proper key generation APIs (KeyGenerator, Keystore) |
-| MSTG-CRYPTO-02/03/04 | Crypto Configuration | Correct use of MAC/MessageDigest/Signature classes |
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-AUTH-1](https://mas.owasp.org/MASVS/controls/MASVS-AUTH-1/) | The app uses secure authentication and authorization protocols and follows the relevant best practices. | Server-side enforcement, password policy, brute-force protection, OAuth with PKCE, session expiry and logout | | |
+| [MASVS-AUTH-2](https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2/) | The app performs local authentication securely according to the platform best practices. | Biometrics bound to Keystore/Keychain keys, not a bypassable boolean | | |
+| [MASVS-AUTH-3](https://mas.owasp.org/MASVS/controls/MASVS-AUTH-3/) | The app secures sensitive operations with additional authentication. | Step-up authentication or 2FA for high-risk operations | | |
 
 ## Network Communication
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-NETWORK-03 | End-to-End Encryption | Valid, non-expired, non-self-signed TLS cert |
 
-## Platform APIs
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-PLATFORM-1 | App Permissions | Unused/excessive permission removal |
-| MSTG-PLATFORM-2 | Intent/Fragment Injection | Validated inputs for exported components |
-| MSTG-PLATFORM-2 | WebView Security | Whitelisted URLs, Safe Browsing API |
-| MSTG-PLATFORM-3 | URL Schemes | Deep link / App link validation |
-| MSTG-ARCH-1/7 | Instant App Configuration | No excessive privilege removal shortcuts |
-| MSTG-PLATFORM-4 | IPC Data Leakage | Binders, Services, Content Providers, Intents |
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-NETWORK-1](https://mas.owasp.org/MASVS/controls/MASVS-NETWORK-1/) | The app secures all network traffic according to the current best practices. | TLS with certificate and hostname validation; no cleartext traffic; ATS / Network Security Config | | |
+| [MASVS-NETWORK-2](https://mas.owasp.org/MASVS/controls/MASVS-NETWORK-2/) | The app performs identity pinning for all remote endpoints under the developer's control. | Certificate or public key pinning for own endpoints; backup pins | | |
 
-## Configuration & Code
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-CODE-2/3/4 | Debuggable Flag | `android:debuggable=false` in release builds |
-| MSTG-CODE-5 | Vulnerable Libraries | Third-party library versions up to date |
+## Platform Interaction
 
-## Resilience (Anti-Reverse-Engineering)
-| MSTG Ref | Test | What to check |
-|---|---|---|
-| MSTG-RESILIENCE-01 | Root/Jailbreak Detection | Response to rooted/jailbroken devices |
-| MSTG-RESILIENCE-02 | Anti-Debugging | JDWP (Java) and ptrace-based (native) protections |
-| MSTG-RESILIENCE-02 | File Integrity | Code and storage integrity checks (checksum/HMAC) |
-| MSTG-RESILIENCE-04 | Reverse Engineering Tool Detection | Detection of Xposed, Frida, etc. |
-| MSTG-RESILIENCE-05 | Emulator Detection | Fingerprint-based emulator checks |
-| MSTG-RESILIENCE-06 | Runtime Integrity | Memory tampering detection |
-| MSTG-RESILIENCE-09 | Obfuscation | ProGuard/code obfuscation on sensitive logic |
-| MSTG-RESILIENCE-10 | Device Binding | Key binding to device via Keystore/AES-GCM |
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-PLATFORM-1](https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1/) | The app uses IPC mechanisms securely. | Exported components, intents, content providers, deep links / universal links, URL schemes, extensions | | |
+| [MASVS-PLATFORM-2](https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-2/) | The app uses WebViews securely. | JavaScript bridges, file access, untrusted URL loading, XSS in WebViews | | |
+| [MASVS-PLATFORM-3](https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-3/) | The app uses the user interface securely. | Masked sensitive fields, screenshot protection (`FLAG_SECURE`), tapjacking | | |
+
+## Code Quality
+
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-CODE-1](https://mas.owasp.org/MASVS/controls/MASVS-CODE-1/) | The app requires an up-to-date platform version. | Minimum OS / target SDK is current | | |
+| [MASVS-CODE-2](https://mas.owasp.org/MASVS/controls/MASVS-CODE-2/) | The app has a mechanism for enforcing app updates. | Forced update mechanism works and is enforced server-side | | |
+| [MASVS-CODE-3](https://mas.owasp.org/MASVS/controls/MASVS-CODE-3/) | The app only uses software components without known vulnerabilities. | Libraries and SDKs without known vulnerabilities; SBOM | | |
+| [MASVS-CODE-4](https://mas.owasp.org/MASVS/controls/MASVS-CODE-4/) | The app validates and sanitizes all untrusted inputs. | Input from IPC, links, files, network and UI is validated; injection and memory safety | | |
+
+## Resilience
+
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-RESILIENCE-1](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-1/) | The app validates the integrity of the platform. | Root/jailbreak and emulator detection, device or app attestation | | |
+| [MASVS-RESILIENCE-2](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-2/) | The app implements anti-tampering mechanisms. | Signature and integrity checks, repackaging detection | | |
+| [MASVS-RESILIENCE-3](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-3/) | The app implements anti-static analysis mechanisms. | Obfuscation; debug symbols and build flags removed | | |
+| [MASVS-RESILIENCE-4](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-4/) | The app implements anti-dynamic analysis techniques. | Debugger and instrumentation (e.g. Frida) detection; release builds not debuggable | | |
+
+## Privacy
+
+| ID | Control | What to check | Status | Notes |
+|---|---|---|---|---|
+| [MASVS-PRIVACY-1](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-1/) | The app minimizes access to sensitive data and resources. | Only necessary permissions and data | | |
+| [MASVS-PRIVACY-2](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-2/) | The app prevents identification of the user. | No unnecessary persistent identifiers or tracking | | |
+| [MASVS-PRIVACY-3](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-3/) | The app is transparent about data collection and usage. | Data collection matches privacy notice and store declarations | | |
+| [MASVS-PRIVACY-4](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-4/) | The app offers user control over their data. | User can view, delete and withdraw consent | | |
+
+Tooling: MobSF, jadx, apktool, Frida, objection, Burp Suite.
 
 ---
 
-*Based on the OWASP Mobile Application Security Testing Guide (MSTG), licensed under Creative Commons.*
+Control IDs and statements © OWASP Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
