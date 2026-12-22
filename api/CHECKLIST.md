@@ -1,53 +1,53 @@
-# API Penetration Testing Checklist (OWASP API Security Top 10)
+# API Testing Checklist
 
-A structured checklist for REST/GraphQL API security assessments, aligned with the **OWASP API Security Top 10 (2023)**.
+For REST and GraphQL APIs, based on the **OWASP API Security Top 10 (2023)**.
 
-## Authorization
-| ID | Test | What to check |
-|---|---|---|
-| API1 | Broken Object Level Authorization (BOLA) | Can a user access another user's object by changing an ID? |
-| API3 | Broken Object Property Level Authorization | Mass assignment, excessive data exposure via object properties |
-| API5 | Broken Function Level Authorization | Can a lower-privilege role call admin-only endpoints? |
+[← Back to index](../README.md) · [Report template](../templates/REPORT.md)
 
-## Authentication
-| ID | Test | What to check |
-|---|---|---|
-| API2 | Broken Authentication | Weak JWT validation, missing token expiry, credential stuffing resistance |
-| API8 | Security Misconfiguration (Auth-related) | Default credentials, verbose auth error messages |
+**Status:** `Pass` · `Issue` · `N/A` · blank = not tested. Record evidence or a finding ID in **Notes**.
 
-## Data & Resource Handling
-| ID | Test | What to check |
-|---|---|---|
-| API3 | Excessive Data Exposure | Response payloads leaking unnecessary fields |
-| API4 | Unrestricted Resource Consumption | Rate limiting, pagination limits, payload size limits |
-| API6 | Unrestricted Access to Sensitive Business Flows | Automation abuse of sensitive flows (e.g. bulk purchases, account creation) |
+## Before testing
 
-## Server-Side Risks
-| ID | Test | What to check |
-|---|---|---|
-| API7 | Server-Side Request Forgery (SSRF) | URL/webhook parameters fetching attacker-controlled resources |
-| API9 | Improper Inventory Management | Shadow/deprecated API versions, undocumented endpoints |
-| API10 | Unsafe Consumption of APIs | Trust boundaries with third-party/upstream APIs |
+- Collect the OpenAPI/GraphQL schema and compare it with observed traffic.
+- Obtain at least two users per role (and per tenant) for authorization tests.
 
-## General API Hygiene
-| Test | What to check |
-|---|---|
-| Input Validation | Schema validation on all input fields (type, length, format) |
-| Injection | SQL/NoSQL/command injection via API parameters |
-| CORS Configuration | Overly permissive `Access-Control-Allow-Origin` |
-| Versioning | Deprecated/legacy API versions still reachable |
-| Error Handling | Stack traces or internal details in error responses |
-| Transport Security | TLS enforced, no mixed HTTP/HTTPS endpoints |
-| GraphQL-Specific | Introspection exposure, query depth/complexity limits, batching abuse |
+## OWASP API Security Top 10
 
-## Reporting
-| Item | Notes |
-|---|---|
-| Endpoint Inventory | Full list of tested endpoints and methods |
-| Authorization Matrix | Role vs. endpoint access results |
-| Findings | CVSS-scored with request/response evidence |
-| Remediation | API-specific guidance (schema validation, rate limiting, RBAC) |
+| ID | Risk | What to check | Status | Notes |
+|---|---|---|---|---|
+| [API1:2023](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) | Broken Object Level Authorization | Access another user's or tenant's object by changing IDs, on every method | | |
+| [API2:2023](https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/) | Broken Authentication | JWT validation and expiry, token revocation, credential stuffing, reset and OTP flows | | |
+| [API3:2023](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/) | Broken Object Property Level Authorization | Excess properties returned; writable internal fields (mass assignment) | | |
+| [API4:2023](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) | Unrestricted Resource Consumption | Rate limits, pagination, payload size, costly operations (SMS, email) | | |
+| [API5:2023](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/) | Broken Function Level Authorization | Low-privilege roles calling admin functions; method and path changes | | |
+| [API6:2023](https://owasp.org/API-Security/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/) | Unrestricted Access to Sensitive Business Flows | Automated abuse of purchases, sign-ups, transfers | | |
+| [API7:2023](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/) | Server Side Request Forgery | URL, webhook and import parameters; internal and metadata endpoints | | |
+| [API8:2023](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/) | Security Misconfiguration | CORS, TLS, verbose errors, unneeded methods, default credentials | | |
+| [API9:2023](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/) | Improper Inventory Management | Shadow, deprecated and debug endpoints; old versions; non-production hosts | | |
+| [API10:2023](https://owasp.org/API-Security/editions/2023/en/0xaa-unsafe-consumption-of-apis/) | Unsafe Consumption of APIs | Validation of third-party responses, redirects, timeouts | | |
 
----
+## General checks
 
-*Based on the OWASP API Security Top 10 (2023), licensed under Creative Commons. Tooling: Burp Suite, Postman/Insomnia, OWASP ZAP, Nuclei (API templates).*
+| ID | Test | What to check | Status | Notes |
+|---|---|---|---|---|
+| G-01 | Schema validation | Type, length, format and unknown fields rejected | | |
+| G-02 | Injection | SQL, NoSQL, command and template injection through parameters | | |
+| G-03 | Content type handling | Unexpected content types, XXE, parser differences | | |
+| G-04 | Error handling | No stack traces or internal details | | |
+| G-05 | Logging | Authentication and authorization failures are logged | | |
+
+## GraphQL
+
+| ID | Test | What to check | Status | Notes |
+|---|---|---|---|---|
+| GQL-01 | Introspection and schema exposure | Introspection, field suggestions, IDE consoles | | |
+| GQL-02 | Query cost | Depth, complexity, alias and batching limits | | |
+| GQL-03 | Authorization | Enforced per resolver, field and mutation | | |
+
+## Deliverables
+
+- Endpoint inventory with methods tested
+- Authorization matrix (role × endpoint)
+- Findings with request/response evidence
+
+Tooling: Burp Suite, Postman or Insomnia, OWASP ZAP, Nuclei.
