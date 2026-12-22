@@ -1,33 +1,34 @@
-## OWASP Web Testing Checklist
+# Penetration Testing Checklists
 
-A structured, OWASP-aligned checklist used to drive consistent, repeatable web application penetration tests — from reconnaissance through reporting.
-Originally built in 2019 during penetration testing engagements; refactored and open-sourced in 2026.
+Checklists and a report template for consistent, repeatable security assessments.
+Originally built in 2019 during penetration testing engagements; refactored and published in 2026.
 
-## Overview
+## Contents
 
-Ad-hoc testing leads to inconsistent coverage between engagements and between testers. This checklist organizes test cases around the **OWASP Testing Guide (WSTG)** and the **OWASP Top 10**, so every assessment covers the same baseline of checks regardless of who runs it or how much time is available.
+| Checklist | Scope | Based on |
+|---|---|---|
+| [Web](web/CHECKLIST.md) | Web applications | OWASP WSTG v4.2 |
+| [API](api/CHECKLIST.md) | REST and GraphQL | OWASP API Security Top 10 (2023) |
+| [Mobile](mobile/CHECKLIST.md) | Android and iOS | OWASP MASVS v2.1 |
+| [Network](network/CHECKLIST.md) | External, internal, AD, cloud identity, wireless | PTES, NIST SP 800-115, MITRE ATT&CK v20 |
+| [LLM / AI](llm/CHECKLIST.md) | LLM apps, RAG, agents | OWASP Top 10 for LLM and Agentic Applications (2026), MITRE ATLAS |
+| [Report template](templates/REPORT.md) | Findings and remediation | CVSS v4.0 |
 
-## Structure
+## How to use
 
-- **Information Gathering** — recon, fingerprinting, configuration review
-- **Authentication & Session Management**
-- **Authorization & Access Control**
-- **Input Validation** — injection, XSS, deserialization
-- **Business Logic Testing**
-- **API-Specific Checks** — aligned with OWASP API Security Top 10
-- **Reporting Template** — severity rating (CVSS-aligned) and remediation guidance structure
+1. Get written authorization and agree on scope and rules of engagement.
+2. Copy the relevant checklists into a **private** engagement folder.
+3. Mark each item `Pass`, `Issue` or `N/A` and link evidence.
+4. Report with the template, then retest after remediation.
 
-Each item references the relevant OWASP WSTG test case ID for traceability.
+## Limitations
 
-## Usage
+A coverage baseline, not a substitute for manual analysis and creative testing. Standards change; see the [changelog](CHANGELOG.md) for the versions used.
 
-The checklist is provided as Markdown tables, usable directly or imported into a test-management tool. Each engagement gets a copy, checked off and annotated with findings as testing progresses.
+## Authorized use only
 
-## Scope & Limitations
-
-- Covers general web application testing; engagement-specific logic still needs bespoke test cases
-- Intended as a coverage baseline, not a substitute for manual analysis and creative testing
+Use this material only on systems you own or have written permission to test.
 
 ## License
 
-MIT
+Original content: [MIT](LICENSE). OWASP identifiers, names and control statements: © OWASP Foundation, CC BY-SA 4.0.
