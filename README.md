@@ -1,7 +1,6 @@
 # Penetration Testing Checklists
 
-Checklists and a report template for consistent, repeatable security assessments.
-Originally built in 2019 during penetration testing engagements; refactored and published in 2026.
+Started from checklists I used in earlier engagements in 2019; substantially rebuilt in 2026 against current standards.
 
 ## Contents
 
